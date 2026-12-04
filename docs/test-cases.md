@@ -68,17 +68,14 @@
 | TC-UI-CHK-05 | Medium | @regression | ไม่กรอก Postal Code | อยู่หน้า Checkout ขั้นที่ 1 | 1. กรอก First / Last Name 2. เว้น Postal Code 3. กด Continue | แสดง error `Error: Postal Code is required` | INV-03 ถึง CHK-05 เหมาะฝึก `test.describe` + `beforeEach` |
 | TC-UI-CHK-06 | Low | @regression | ยกเลิกระหว่าง Checkout | อยู่หน้า Checkout ขั้นที่ 1 | 1. กด Cancel | กลับไปหน้า Cart และสินค้ายังอยู่ครบ | |
 
----
+## Module 5: API Authentication (API-AUTH)
 
-## สรุปจำนวน
+ระบบที่ทดสอบ: https://dummyjson.com
 
-| Module | ทั้งหมด | @smoke |
-|---|---|---|
-| AUTH | 8 | 3 |
-| INV | 5 | 1 |
-| CART | 4 | 1 |
-| CHK | 6 | 1 |
-| **รวม** | **23** | **6** |
+| TC ID | Priority | Tag | Title | Request | Expected Result |
+|---|---|---|---|---|---|
+| TC-API-AUTH-01 | High | @smoke | ล็อกอินสำเร็จ | `POST /auth/login` body: `emilys` / `emilyspass` | status 200, `username` = emilys, มี `accessToken` และ `refreshToken` |
+| TC-API-AUTH-02 | High | @smoke | รหัสผ่านผิด | `POST /auth/login` body: `emilys` / `wrong_password` | status 400, `message` = "Invalid credentials", ไม่มี `accessToken` |
 
 ## ลำดับที่แนะนำสำหรับฝึก automate
 
