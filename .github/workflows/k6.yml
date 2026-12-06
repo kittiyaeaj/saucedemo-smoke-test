@@ -1,0 +1,22 @@
+name: k6 Performance Smoke
+
+on:
+  push:
+    branches: [main]          # รันเมื่อ merge เข้า main
+  pull_request:
+    branches: [main]          # รันเมื่อเปิด/อัปเดต PR ที่จะเข้า main
+  workflow_dispatch:          # มีปุ่ม "Run workflow" ให้กดรันเองในแท็บ Actions
+
+jobs:
+  k6-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5        # กันค้าง (เทสเราใช้ไม่ถึง 1 นาที)
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 smoke test
+        run: k6 run k6/smoke-login.js
