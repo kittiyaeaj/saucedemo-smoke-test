@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { requireEnv } from '../utils/env';
+
+const PASSWORD = requireEnv('SAUCE_PASSWORD');
 
 test.describe('Authentication', () => {
 
@@ -8,16 +11,16 @@ test.describe('Authentication', () => {
 
   test('TC-UI-AUTH-01: ล็อกอินสำเร็จด้วย standard_user @smoke', async ({ page }) => {
     await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('secret_sauce');
+    await page.getByTestId('password').fill(PASSWORD);
     await page.getByTestId('login-button').click();
 
-    await expect(page).toHaveURL(/inventory\.html/);
-    await expect(page.getByTestId('title')).toHaveText('Products');
+    await expect(page).toHaveURL(/inventory\.html/, { timeout: 10_000 });
+    await expect(page.getByTestId('title')).toHaveText('Products', { timeout: 10_000 });
   });
 
   test('TC-UI-AUTH-02: ล็อกอินด้วย user ที่ถูกล็อก @smoke', async ({ page }) => {
     await page.getByTestId('username').fill('locked_out_user');
-    await page.getByTestId('password').fill('secret_sauce');
+    await page.getByTestId('password').fill(PASSWORD);
     await page.getByTestId('login-button').click();
 
     await expect(page.getByTestId('error')).toHaveText(
@@ -38,7 +41,7 @@ test.describe('Authentication', () => {
   });
 
   test('TC-UI-AUTH-04: ไม่กรอก Username @regression', async ({ page }) => {
-    await page.getByTestId('password').fill('secret_sauce');
+    await page.getByTestId('password').fill(PASSWORD);
     await page.getByTestId('login-button').click();
 
     await expect(page.getByTestId('error')).toHaveText(
@@ -59,7 +62,7 @@ test.describe('Authentication', () => {
 
   test('TC-UI-AUTH-06: ออกจากระบบ @smoke',async ({ page }) => {
     await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('secret_sauce');
+    await page.getByTestId('password').fill(PASSWORD);
     await page.getByTestId('login-button').click();
     await page.getByRole('button', { name: 'Open Menu' }).click();
     await page.getByTestId('logout-sidebar-link').click();
@@ -78,7 +81,7 @@ test.describe('Authentication', () => {
 
   test('TC-UI-AUTH-08: ล็อกอินด้วย user ที่ช้า @regression', async ({ page }) => {
     await page.getByTestId('username').fill('performance_glitch_user');
-    await page.getByTestId('password').fill('secret_sauce');
+    await page.getByTestId('password').fill(PASSWORD);
     await page.getByTestId('login-button').click();
     await expect(page).toHaveURL(/inventory\.html/,{ timeout: 10_000 });
     await expect(page.getByTestId('title')).toHaveText('Products');

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Authentication smoke test: Playwright (UI/API) + k6 + GitHub Actions",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "perf:smoke": "dotenv run -- k6 run k6/smoke-login.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kittiyaeaj/saucedemo-smoke-test.git"
@@ -17,6 +19,8 @@
   "homepage": "https://github.com/kittiyaeaj/saucedemo-smoke-test#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "dotenv-cli": "^11.1.0"
   }
 }
