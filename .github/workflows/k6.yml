@@ -5,6 +5,8 @@ on:
     branches: [main]          # รันเมื่อ merge เข้า main
   pull_request:
     branches: [main]          # รันเมื่อเปิด/อัปเดต PR ที่จะเข้า main
+  schedule:
+    - cron: '0 1 * * *'       # ทุกวันเวลา 01
   workflow_dispatch:          # มีปุ่ม "Run workflow" ให้กดรันเองในแท็บ Actions
 
 jobs:
