@@ -4,6 +4,9 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    - cron: '0 1 * * *' # ทุกวันเวลา 01:00 UTC = 08:00 น. (เวลาไทย)
+  workflow_dispatch: # มีปุ่ม "Run workflow" ให้กดรันเองในแท็บ Actions
 jobs:
   test:
     timeout-minutes: 60
