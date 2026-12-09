@@ -50,9 +50,9 @@ test.describe('Inventory', () => {
         await firstItem.getByTestId('inventory-item-name').click();
         // ③ เช็กหน้ารายละเอียด
         await expect(page).toHaveURL(/inventory-item\.html/);
+        await expect(page.getByTestId('back-to-products')).toBeVisible();
         await expect(page.getByTestId('inventory-item-name')).toHaveText(name);
         await expect(page.getByTestId('inventory-item-price')).toHaveText(price);
-        await expect(page.getByTestId('back-to-products')).toBeVisible();
     });
 
 });

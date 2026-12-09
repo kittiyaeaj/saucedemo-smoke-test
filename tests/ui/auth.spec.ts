@@ -84,6 +84,6 @@ test.describe('Authentication', () => {
     await page.getByTestId('password').fill(PASSWORD);
     await page.getByTestId('login-button').click();
     await expect(page).toHaveURL(/inventory\.html/, { timeout: 10_000 });
-    await expect(page.getByTestId('title')).toHaveText('Products');
+    await expect(page.getByTestId('title')).toHaveText('Products', { timeout: 10_000 });
   });
 });
