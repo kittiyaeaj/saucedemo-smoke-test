@@ -43,10 +43,10 @@
 | TC ID | Priority | Tag | Title | Precondition | Steps | Expected Result | Automation hint |
 |---|---|---|---|---|---|---|---|
 | TC-UI-INV-01 | High | @smoke | แสดงรายการสินค้าครบ | ล็อกอินด้วย standard_user | 1. ดูหน้า Products | มีสินค้า 6 รายการ แต่ละรายการมีชื่อ ราคา และปุ่ม Add to cart | `getByTestId('inventory-item')` + `toHaveCount(6)` |
-| TC-UI-INV-02 | Medium | @regression | เรียงชื่อ Z → A | ล็อกอินแล้ว | 1. เลือก dropdown เรียงลำดับเป็น "Name (Z to A)" | สินค้าตัวแรกคือ "Test.allTheThings() T-Shirt (Red)" | `getByTestId('product-sort-container')` + `selectOption('za')` |
+| TC-UI-INV-02 | Medium | @regression | เรียงชื่อ Z → A | ล็อกอินแล้ว | 1. เลือก dropdown เรียงลำดับเป็น "Name (Z to A)" | สินค้าทั้งหมดเรียงตามชื่อจาก Z ไป A" | `getByTestId('product-sort-container')` + `selectOption('za')` |
 | TC-UI-INV-03 | Medium | @regression | เรียงราคาต่ำ → สูง | ล็อกอินแล้ว | 1. เลือก "Price (low to high)" | ราคาเรียงจากน้อยไปมาก (ตัวแรก $7.99) | ฝึกดึงราคาทั้งหมดด้วย `allTextContents()` แล้วเทียบกับ array ที่เรียงแล้ว |
-| TC-UI-INV-04 | Medium | @regression | เรียงราคาสูง → ต่ำ | ล็อกอินแล้ว | 1. เลือก "Price (high to low)" | ราคาเรียงจากมากไปน้อย (ตัวแรก $49.99) | ใช้วิธีเดียวกับ INV-03 |
-| TC-UI-INV-05 | Medium | @regression | เปิดหน้ารายละเอียดสินค้า | ล็อกอินแล้ว | 1. กดชื่อ "Sauce Labs Backpack" | ไปหน้ารายละเอียด เห็นชื่อ ราคา $29.99 และปุ่ม "Back to products" | `toHaveURL(/inventory-item\.html/)` |
+| TC-UI-INV-04 | Medium | @regression | เรียงราคาสูง → ต่ำ | ล็อกอินแล้ว | 1. เลือก "Price (high to low)" | ราคาเรียงจากมากไปน้อย| ใช้วิธีเดียวกับ INV-03 |
+| TC-UI-INV-05 | Medium | @regression | เปิดหน้ารายละเอียดสินค้า | ล็อกอินแล้ว | 1. กดชื่อสินค้าตัวแรก" | หน้ารายละเอียดแสดงชื่อและราคาตรงกับหน้ารายการ และมีปุ่ม "Back to products" | `toHaveURL(/inventory-item\.html/)` |
 
 ## Module 3: Cart (CART)
 
