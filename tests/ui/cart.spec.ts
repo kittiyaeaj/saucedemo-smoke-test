@@ -16,13 +16,12 @@ test.describe('Cart', () => {
         await expect(page.getByTestId('remove-sauce-labs-backpack')).toBeVisible();
         await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
     });
-    test('TC-UI-CART-02: เพิ่มสินค้าชิ้นลงในตะกร้า @regression', async ({ page }) => {
+    test('TC-UI-CART-02: เพิ่มสินค้าหลายชิ้นลงในตะกร้า @regression', async ({ page }) => {
         await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
         await page.getByTestId('add-to-cart-sauce-labs-bike-light').click();
         await page.getByTestId('add-to-cart-sauce-labs-fleece-jacket').click();
         await expect(page.getByTestId('shopping-cart-badge')).toHaveText('3');
         await page.getByTestId('shopping-cart-link').click();
-        // await page.locator('[data-test="cart-list"]').click();
         await expect(page.getByTestId('inventory-item')).toHaveCount(3);
     });
     test('TC-UI-CART-03: ลบสินค้าออกจากตะกร้า @regression', async ({ page }) => {
