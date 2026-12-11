@@ -12,7 +12,7 @@ test.describe('Inventory', () => {
         await page.getByTestId('login-button').click();
     });
 
-    test('TC-UI-INV-01: แสดงรายการสอนค้าครบ @smoke', async ({ page }) => {
+    test('TC-UI-INV-01: แสดงรายการสินค้าครบ @smoke', async ({ page }) => {
         await expect(page.getByTestId('inventory-item')).toHaveCount(6);
         await expect(page.getByTestId('inventory-item-name')).toHaveCount(6);
         await expect(page.getByTestId('inventory-item-price')).toHaveCount(6);
