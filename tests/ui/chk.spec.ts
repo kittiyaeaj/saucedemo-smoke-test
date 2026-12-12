@@ -1,16 +1,19 @@
 import { test, expect } from '@playwright/test';
 import { requireEnv } from '../utils/env';
+import { LoginPage } from '../pages/LoginPage';
 
 const PASSWORD = requireEnv('SAUCE_PASSWORD');
 
 test.describe('Checkout', () => {
+    let loginPage: LoginPage;
     let itemPrice: string;
     let itemName: string;
+    
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.getByTestId('username').fill('standard_user');
-        await page.getByTestId('password').fill(PASSWORD);
-        await page.getByTestId('login-button').click();
+        loginPage = new LoginPage(page);
+        await loginPage.goto();
+        await loginPage.login('standard_user', PASSWORD);
+        
         // ① หาสินค้าตัวแรก แล้วเก็บชื่อกับราคาไว้
         const firstItem = page.getByTestId('inventory-item').first();
         itemPrice = await firstItem.getByTestId('inventory-item-price').innerText();   // ← ใส่ค่า (ไม่มี const)

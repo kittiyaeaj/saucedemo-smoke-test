@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 import { requireEnv } from '../utils/env';
+import { LoginPage } from '../pages/LoginPage';
 
 const PASSWORD = requireEnv('SAUCE_PASSWORD');
 
 test.describe('Cart', () => {
-
+let loginPage: LoginPage; 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.getByTestId('username').fill('standard_user');
-        await page.getByTestId('password').fill(PASSWORD);
-        await page.getByTestId('login-button').click();
+        loginPage = new LoginPage(page);
+        await loginPage.goto();
+        await loginPage.login('standard_user', PASSWORD);
     });
     test('TC-UI-CART-01: เพิ่มสินค้า 1 ชิ้นลงในตะกร้า @smoke', async ({ page }) => {
         await page.getByTestId('add-to-cart-sauce-labs-backpack').click();

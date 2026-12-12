@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 import { requireEnv } from '../utils/env';
+import { LoginPage } from '../pages/LoginPage';
 
 const PASSWORD = requireEnv('SAUCE_PASSWORD');
 
 test.describe('Inventory', () => {
-
+let loginPage: LoginPage;
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.getByTestId('username').fill('standard_user');
-        await page.getByTestId('password').fill(PASSWORD);
-        await page.getByTestId('login-button').click();
+        loginPage = new LoginPage(page);
+        await loginPage.goto();
+        await loginPage.login('standard_user', PASSWORD);
     });
 
     test('TC-UI-INV-01: แสดงรายการสินค้าครบ @smoke', async ({ page }) => {
