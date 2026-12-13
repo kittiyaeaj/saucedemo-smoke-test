@@ -1,24 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures';
 import { requireEnv } from '../utils/env';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
-import { CartPage } from '../pages/CartPage';
-import { CheckoutPage } from '../pages/CheckoutPage';
 
 const PASSWORD = requireEnv('SAUCE_PASSWORD');
 
 test.describe('Checkout', () => {
     let itemPrice: string;
     let itemName: string;
-    let inventoryPage: InventoryPage;
-    let cartPage: CartPage;
-    let checkoutPage: CheckoutPage;
 
-    test.beforeEach(async ({ page }) => {
-        inventoryPage = new InventoryPage(page);
-        cartPage = new CartPage(page);
-        checkoutPage = new CheckoutPage(page);
-        const loginPage = new LoginPage(page);
+    test.beforeEach(async ({ page, loginPage, inventoryPage, cartPage }) => {
         await loginPage.goto();
         await loginPage.login('standard_user', PASSWORD);
         // ① หาสินค้าตัวแรก แล้วเก็บชื่อกับราคาไว้
@@ -30,7 +19,7 @@ test.describe('Checkout', () => {
         await cartPage.checkout();
         await expect(page).toHaveURL('https://www.saucedemo.com/checkout-step-one.html');
     });
-    test('TC-UI-CHK-01: สั่งซื้อสำเร็จ (E2E) @smoke', async ({ page }) => {
+    test('TC-UI-CHK-01: สั่งซื้อสำเร็จ (E2E) @smoke', async ({ checkoutPage, page }) => {
         await checkoutPage.fillInfo('John', 'Doe', '12345');
         await expect(checkoutPage.firstName).toHaveValue('John');
         await checkoutPage.clickContinue();
@@ -39,7 +28,7 @@ test.describe('Checkout', () => {
         await expect(page).toHaveURL('https://www.saucedemo.com/checkout-complete.html');
         await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
     });
-    test('TC-UI-CHK-02: ราคารวมถูกต้อง @regression', async ({ page }) => {
+    test('TC-UI-CHK-02: ราคารวมถูกต้อง @regression', async ({ checkoutPage, page }) => {
         await checkoutPage.fillInfo('John', 'Doe', '12345');
         await expect(checkoutPage.firstName).toHaveValue('John');
         await checkoutPage.clickContinue();
@@ -54,33 +43,33 @@ test.describe('Checkout', () => {
         await expect(checkoutPage.tax).toHaveText(`Tax: $${tax}`); //TAX
         await expect(checkoutPage.total).toHaveText(`Total: $${total}`); //ราคารวม Tax + Price
     });
-    test('TC-UI-CHK-03: ไม่กรอก First Name @regression', async () => {
+    test('TC-UI-CHK-03: ไม่กรอก First Name @regression', async ({ checkoutPage }) => {
         await checkoutPage.fillInfo('', 'Doe', '12345');
         await checkoutPage.clickContinue();
         await expect(checkoutPage.error).toHaveText('Error: First Name is required');
         await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
     });
-    test('TC-UI-CHK-04: ไม่กรอก Last Name @regression', async () => {
+    test('TC-UI-CHK-04: ไม่กรอก Last Name @regression', async ({ checkoutPage }) => {
         await checkoutPage.fillInfo('John', '', '12345');
         await expect(checkoutPage.firstName).toHaveValue('John');
         await checkoutPage.clickContinue();
         await expect(checkoutPage.error).toHaveText('Error: Last Name is required');
         await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
     });
-    test('TC-UI-CHK-05: ไม่กรอก Postal Code @regression', async () => {
+    test('TC-UI-CHK-05: ไม่กรอก Postal Code @regression', async ({ checkoutPage }) => {
         await checkoutPage.fillInfo('John', 'Doe', '');
         await expect(checkoutPage.firstName).toHaveValue('John');
         await checkoutPage.clickContinue();
         await expect(checkoutPage.error).toHaveText('Error: Postal Code is required');
         await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
     });
-    test('TC-UI-CHK-06: กด Cancel ระหว่าง Checkout @regression', async ({ page }) => {
+    test('TC-UI-CHK-06: กด Cancel ระหว่าง Checkout @regression', async ({ checkoutPage, page, inventoryPage, cartPage }) => {
         await checkoutPage.cancel();
         await expect(page).toHaveURL('https://www.saucedemo.com/cart.html');
         await expect(inventoryPage.cartBadge).toHaveText('1');
         await expect(cartPage.items).toHaveCount(1);
     });
-    test('TC-UI-CHK-07: ไม่กรอกข้อมูลทุกช่อง @regression', async () => {
+    test('TC-UI-CHK-07: ไม่กรอกข้อมูลทุกช่อง @regression', async ({ checkoutPage }) => {
         await checkoutPage.clickContinue();
         await expect(checkoutPage.error).toHaveText('Error: First Name is required');
         await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
