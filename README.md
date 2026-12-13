@@ -65,4 +65,15 @@ The k6 p95 limit is set by `P95_MS`. Default is 1000 ms (baseline from my machin
 - Sorting tests compare the page with a list sorted in the test, and the checkout total is calculated from the item price (8% tax), so they don't depend on specific products or prices.
 - After opening a product page, the test waits for "Back to products" before checking the name. The list page uses the same test id, and on CI it sometimes checked too early and found 6 names.
 - Checkout tests check that First Name still has its value before clicking Continue. On WebKit the value was cleared once while running all tests in parallel.
- 
+- UI tests use the Page Object Model. Locators and page actions live in `tests/pages`, so if a test id changes I only fix it in one place.
+
+ ## Structure
+
+```
+tests/
+  pages/       page objects (Login, Inventory, Cart, Checkout)
+  fixtures.ts  gives each test the page objects it asks for
+  ui/          UI tests
+  api/         API tests
+  utils/       env helper
+```
